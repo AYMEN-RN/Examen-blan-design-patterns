@@ -2,7 +2,7 @@
 
 Projet académique Java 17 illustrant **sept Design Patterns** dans une implémentation pédagogique de réseau de neurones entièrement connecté, sans bibliothèque de Machine Learning.
 
-> **Documentation détaillée** : [rapport technique](docs\rapport.pdf) · [diagrammes UML](docs\diagramme_de_class.png)
+> **Documentation détaillée** : [rapport technique](docs\rapport.pdf) · [diagrammes UML](docs\dc.png)
 
 ---
 
@@ -10,7 +10,7 @@ Projet académique Java 17 illustrant **sept Design Patterns** dans une impléme
 
 Voici le diagramme de classes détaillé du modèle implémenté :
 
-![Diagramme de classes du réseau de neurones](docs\diagramme_de_class.png)
+![Diagramme de classes du réseau de neurones](docs\dc.png)
 
 Ce diagramme illustre l'architecture du projet, mettant en évidence les relations entre les différentes classes et l'application des Design Patterns.
 

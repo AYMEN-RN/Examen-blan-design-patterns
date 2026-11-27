@@ -3,6 +3,7 @@ com\example\neuralnetwork\layer\AbstractLayer.class
 com\example\neuralnetwork\observer\NetworkEvent.class
 com\example\neuralnetwork\state\NetworkState.class
 com\example\neuralnetwork\layer\Layer.class
+com\example\neuralnetwork\layer\MonitoringDecorator.class
 com\example\neuralnetwork\activation\ReLUActivation.class
 com\example\neuralnetwork\model\NeuralNetwork.class
 com\example\neuralnetwork\state\ConstructionState.class
@@ -15,6 +16,8 @@ com\example\neuralnetwork\state\TrainedState.class
 com\example\neuralnetwork\exception\InvalidWeightException.class
 com\example\neuralnetwork\layer\InputLayer.class
 com\example\neuralnetwork\activation\ActivationFunction.class
+com\example\neuralnetwork\layer\LayerDecorator.class
+com\example\neuralnetwork\layer\NormalizationDecorator.class
 com\example\neuralnetwork\state\NetworkStateType.class
 com\example\neuralnetwork\exception\InvalidInputException.class
 com\example\neuralnetwork\neuron\Neuron.class

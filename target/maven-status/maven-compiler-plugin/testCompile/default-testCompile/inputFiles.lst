@@ -4,7 +4,11 @@ C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\test\java\com
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\test\java\com\example\neuralnetwork\activation\ReLUActivationTest.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\test\java\com\example\neuralnetwork\activation\SigmoidActivationTest.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\test\java\com\example\neuralnetwork\connection\ConnectionTest.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\test\java\com\example\neuralnetwork\layer\LayerDecoratorTest.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\test\java\com\example\neuralnetwork\layer\LayerTest.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\test\java\com\example\neuralnetwork\layer\MonitoringDecoratorTest.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\test\java\com\example\neuralnetwork\layer\NormalizationDecoratorTest.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\test\java\com\example\neuralnetwork\model\DecoratorIntegrationTest.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\test\java\com\example\neuralnetwork\model\NetworkObserverTest.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\test\java\com\example\neuralnetwork\model\NeuralNetworkStateTest.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\test\java\com\example\neuralnetwork\model\NeuralNetworkTest.java

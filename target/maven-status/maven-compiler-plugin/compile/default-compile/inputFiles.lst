@@ -14,6 +14,9 @@ C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\layer\HiddenLayer.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\layer\InputLayer.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\layer\Layer.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\layer\LayerDecorator.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\layer\MonitoringDecorator.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\layer\NormalizationDecorator.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\layer\OutputLayer.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\model\NeuralNetwork.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\neuron\Neuron.java

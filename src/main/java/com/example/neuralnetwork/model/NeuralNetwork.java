@@ -6,6 +6,7 @@ import com.example.neuralnetwork.exception.InvalidNetworkStateException;
 import com.example.neuralnetwork.layer.HiddenLayer;
 import com.example.neuralnetwork.layer.InputLayer;
 import com.example.neuralnetwork.layer.Layer;
+import com.example.neuralnetwork.layer.LayerDecorator;
 import com.example.neuralnetwork.layer.OutputLayer;
 import com.example.neuralnetwork.neuron.Neuron;
 import com.example.neuralnetwork.observer.NetworkEvent;
@@ -45,6 +46,14 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * {@link NetworkEvent} immuable. Les exceptions d'un observateur sont isolees :
  * elles ne bloquent ni la transition ni les autres observateurs.
  *
+ * <p><b>Pattern Decorator (Phase 6) :</b> une couche peut etre decoree
+ * ({@link LayerDecorator}, {@link com.example.neuralnetwork.layer.NormalizationDecorator},
+ * {@link com.example.neuralnetwork.layer.MonitoringDecorator}) sans modifier
+ * les classes de couche. Les controles de type du constructeur et les
+ * accesseurs typés ({@link #inputLayer()}, {@link #outputLayer()}) remontent la
+ * chaine de decorateurs jusqu'au composant reel ; le cablage et la propagation
+ * utilisent les neurones delegues, donc les connexions restent intactes.
+ *
  * <p><b>Phase 1/2 inchangees :</b> structure + propagation avant + Strategy +
  * Adapter conserves. Classe <b>non {@code final}</b> (proxifiable AOP,
  * Phase 7/8). NB AOP : les transitions internes s'executent sur {@code this},
@@ -68,15 +77,15 @@ public class NeuralNetwork {
         if (layers.size() < 2) {
             throw new IllegalArgumentException("Un reseau requiert au moins une couche d'entree et une de sortie");
         }
-        if (!(layers.get(0) instanceof InputLayer)) {
-            throw new IllegalArgumentException("La premiere couche doit etre une InputLayer");
+        if (!(unwrapLayer(layers.get(0)) instanceof InputLayer)) {
+            throw new IllegalArgumentException("La premiere couche doit etre une InputLayer (ou la decorer)");
         }
-        if (!(layers.get(layers.size() - 1) instanceof OutputLayer)) {
-            throw new IllegalArgumentException("La derniere couche doit etre une OutputLayer");
+        if (!(unwrapLayer(layers.get(layers.size() - 1)) instanceof OutputLayer)) {
+            throw new IllegalArgumentException("La derniere couche doit etre une OutputLayer (ou la decorer)");
         }
         for (int i = 1; i < layers.size() - 1; i++) {
-            if (!(layers.get(i) instanceof HiddenLayer)) {
-                throw new IllegalArgumentException("Les couches intermediaires doivent etre des HiddenLayer");
+            if (!(unwrapLayer(layers.get(i)) instanceof HiddenLayer)) {
+                throw new IllegalArgumentException("Les couches intermediaires doivent etre des HiddenLayer (ou les decorer)");
             }
         }
         List<Layer> copy = new ArrayList<>(layers);
@@ -133,14 +142,28 @@ public class NeuralNetwork {
         return layers;
     }
 
-    /** @return couche d'entree */
+    /** @return couche d'entree (composant reel, decorateurs eventuellement traverses) */
     public InputLayer inputLayer() {
-        return (InputLayer) layers.get(0);
+        return (InputLayer) unwrapLayer(layers.get(0));
     }
 
-    /** @return couche de sortie */
+    /** @return couche de sortie (composant reel, decorateurs eventuellement traverses) */
     public OutputLayer outputLayer() {
-        return (OutputLayer) layers.get(layers.size() - 1);
+        return (OutputLayer) unwrapLayer(layers.get(layers.size() - 1));
+    }
+
+    /**
+     * Remonte la chaine de {@link LayerDecorator} jusqu'au composant reel.
+     *
+     * @param layer couche eventuellement decoree
+     * @return couche non decoree
+     */
+    private static Layer unwrapLayer(Layer layer) {
+        Layer current = layer;
+        while (current instanceof LayerDecorator decorator) {
+            current = decorator.delegate();
+        }
+        return current;
     }
 
     // ---------------- Pattern State ----------------
@@ -364,7 +387,10 @@ public class NeuralNetwork {
                     "Dimension d'entree invalide : " + input.length + " (attendu " + inputLayer.size() + ")");
         }
         inputLayer.setInputs(input);
-        double[] current = inputLayer.forward();
+        // On propage via la couche de la liste (eventuellement decoree) et non
+        // via inputLayer() qui pointe sur le composant reel : les decorateurs
+        // de la couche d'entree doivent s'appliquer.
+        double[] current = layers.get(0).forward();
         for (int i = 1; i < layers.size(); i++) {
             current = layers.get(i).forward();
         }

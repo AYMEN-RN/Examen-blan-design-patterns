@@ -1,5 +1,8 @@
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\activation\ActivationFunction.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\activation\IdentityActivation.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\activation\LegacyActivation.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\activation\LegacyActivationAdapter.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\activation\LegacyStepActivation.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\activation\ReLUActivation.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\activation\SigmoidActivation.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\connection\Connection.java

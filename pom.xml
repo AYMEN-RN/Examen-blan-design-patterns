@@ -21,10 +21,28 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven.compiler.release>17</maven.compiler.release>
         <junit.version>5.10.3</junit.version>
-        <!-- Spring AOP sera ajoute en Phase 7/8 (sans Spring Boot). -->
+        <spring.version>6.1.14</spring.version>
+        <aspectj.version>1.9.22</aspectj.version>
     </properties>
 
     <dependencies>
+        <!-- Spring AOP sans Spring Boot : contexte Spring + tissage AspectJ. -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
+            <version>${spring.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-aop</artifactId>
+            <version>${spring.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.aspectj</groupId>
+            <artifactId>aspectjweaver</artifactId>
+            <version>${aspectj.version}</version>
+        </dependency>
+
         <!-- Tests : JUnit 5 (Jupiter). -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>

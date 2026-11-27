@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.example.neuralnetwork.neuron.NeuronTest" time="0.021" tests="10" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.example.neuralnetwork.neuron.NeuronTest" time="0.016" tests="10" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="17"/>
     <property name="sun.cpu.isalist" value="amd64"/>
     <property name="sun.jnu.encoding" value="Cp1252"/>
-    <property name="java.class.path" value="C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\target\test-classes;C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\target\classes;C:\Users\Aymen\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.3\junit-jupiter-5.10.3.jar;C:\Users\Aymen\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.3\junit-jupiter-api-5.10.3.jar;C:\Users\Aymen\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\Aymen\.m2\repository\org\junit\platform\junit-platform-commons\1.10.3\junit-platform-commons-1.10.3.jar;C:\Users\Aymen\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\Aymen\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.3\junit-jupiter-params-5.10.3.jar;C:\Users\Aymen\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.3\junit-jupiter-engine-5.10.3.jar;C:\Users\Aymen\.m2\repository\org\junit\platform\junit-platform-engine\1.10.3\junit-platform-engine-1.10.3.jar;"/>
+    <property name="java.class.path" value="C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\target\test-classes;C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\target\classes;C:\Users\Aymen\.m2\repository\org\springframework\spring-context\6.1.14\spring-context-6.1.14.jar;C:\Users\Aymen\.m2\repository\org\springframework\spring-beans\6.1.14\spring-beans-6.1.14.jar;C:\Users\Aymen\.m2\repository\org\springframework\spring-core\6.1.14\spring-core-6.1.14.jar;C:\Users\Aymen\.m2\repository\org\springframework\spring-jcl\6.1.14\spring-jcl-6.1.14.jar;C:\Users\Aymen\.m2\repository\org\springframework\spring-expression\6.1.14\spring-expression-6.1.14.jar;C:\Users\Aymen\.m2\repository\io\micrometer\micrometer-observation\1.12.11\micrometer-observation-1.12.11.jar;C:\Users\Aymen\.m2\repository\io\micrometer\micrometer-commons\1.12.11\micrometer-commons-1.12.11.jar;C:\Users\Aymen\.m2\repository\org\springframework\spring-aop\6.1.14\spring-aop-6.1.14.jar;C:\Users\Aymen\.m2\repository\org\aspectj\aspectjweaver\1.9.22\aspectjweaver-1.9.22.jar;C:\Users\Aymen\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.3\junit-jupiter-5.10.3.jar;C:\Users\Aymen\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.3\junit-jupiter-api-5.10.3.jar;C:\Users\Aymen\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\Aymen\.m2\repository\org\junit\platform\junit-platform-commons\1.10.3\junit-platform-commons-1.10.3.jar;C:\Users\Aymen\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\Aymen\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.3\junit-jupiter-params-5.10.3.jar;C:\Users\Aymen\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.3\junit-jupiter-engine-5.10.3.jar;C:\Users\Aymen\.m2\repository\org\junit\platform\junit-platform-engine\1.10.3\junit-platform-engine-1.10.3.jar;"/>
     <property name="java.vm.vendor" value="Eclipse Adoptium"/>
     <property name="sun.arch.data.model" value="64"/>
     <property name="user.variant" value=""/>
@@ -15,9 +15,9 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="GB"/>
     <property name="sun.boot.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot\bin"/>
-    <property name="sun.java.command" value="C:\Users\Aymen\AppData\Local\Temp\surefire18275814718589383302\surefirebooter-20261127121821341_3.jar C:\Users\Aymen\AppData\Local\Temp\surefire18275814718589383302 2026-11-27T12-18-21_006-jvmRun1 surefire-20261127121821341_1tmp surefire_0-20261127121821341_2tmp"/>
+    <property name="sun.java.command" value="C:\Users\Aymen\AppData\Local\Temp\surefire12152839013315990622\surefirebooter-20261127122455819_3.jar C:\Users\Aymen\AppData\Local\Temp\surefire12152839013315990622 2026-11-27T12-24-55_495-jvmRun1 surefire-20261127122455819_1tmp surefire_0-20261127122455819_2tmp"/>
     <property name="jdk.debug" value="release"/>
-    <property name="surefire.test.class.path" value="C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\target\test-classes;C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\target\classes;C:\Users\Aymen\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.3\junit-jupiter-5.10.3.jar;C:\Users\Aymen\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.3\junit-jupiter-api-5.10.3.jar;C:\Users\Aymen\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\Aymen\.m2\repository\org\junit\platform\junit-platform-commons\1.10.3\junit-platform-commons-1.10.3.jar;C:\Users\Aymen\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\Aymen\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.3\junit-jupiter-params-5.10.3.jar;C:\Users\Aymen\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.3\junit-jupiter-engine-5.10.3.jar;C:\Users\Aymen\.m2\repository\org\junit\platform\junit-platform-engine\1.10.3\junit-platform-engine-1.10.3.jar;"/>
+    <property name="surefire.test.class.path" value="C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\target\test-classes;C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\target\classes;C:\Users\Aymen\.m2\repository\org\springframework\spring-context\6.1.14\spring-context-6.1.14.jar;C:\Users\Aymen\.m2\repository\org\springframework\spring-beans\6.1.14\spring-beans-6.1.14.jar;C:\Users\Aymen\.m2\repository\org\springframework\spring-core\6.1.14\spring-core-6.1.14.jar;C:\Users\Aymen\.m2\repository\org\springframework\spring-jcl\6.1.14\spring-jcl-6.1.14.jar;C:\Users\Aymen\.m2\repository\org\springframework\spring-expression\6.1.14\spring-expression-6.1.14.jar;C:\Users\Aymen\.m2\repository\io\micrometer\micrometer-observation\1.12.11\micrometer-observation-1.12.11.jar;C:\Users\Aymen\.m2\repository\io\micrometer\micrometer-commons\1.12.11\micrometer-commons-1.12.11.jar;C:\Users\Aymen\.m2\repository\org\springframework\spring-aop\6.1.14\spring-aop-6.1.14.jar;C:\Users\Aymen\.m2\repository\org\aspectj\aspectjweaver\1.9.22\aspectjweaver-1.9.22.jar;C:\Users\Aymen\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.3\junit-jupiter-5.10.3.jar;C:\Users\Aymen\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.3\junit-jupiter-api-5.10.3.jar;C:\Users\Aymen\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\Aymen\.m2\repository\org\junit\platform\junit-platform-commons\1.10.3\junit-platform-commons-1.10.3.jar;C:\Users\Aymen\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\Aymen\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.3\junit-jupiter-params-5.10.3.jar;C:\Users\Aymen\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.3\junit-jupiter-engine-5.10.3.jar;C:\Users\Aymen\.m2\repository\org\junit\platform\junit-platform-engine\1.10.3\junit-platform-engine-1.10.3.jar;"/>
     <property name="sun.cpu.endian" value="little"/>
     <property name="user.home" value="C:\Users\Aymen"/>
     <property name="user.language" value="en"/>
@@ -30,7 +30,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
-    <property name="surefire.real.class.path" value="C:\Users\Aymen\AppData\Local\Temp\surefire18275814718589383302\surefirebooter-20261127121821341_3.jar"/>
+    <property name="surefire.real.class.path" value="C:\Users\Aymen\AppData\Local\Temp\surefire12152839013315990622\surefirebooter-20261127122455819_3.jar"/>
     <property name="user.script" value=""/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="17.0.17+10"/>
@@ -58,14 +58,14 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="61.0"/>
   </properties>
-  <testcase name="propagateAppliesActivationAndStoresOutput" classname="com.example.neuralnetwork.neuron.NeuronTest" time="0.002"/>
-  <testcase name="activationIsSwappableStrategy" classname="com.example.neuralnetwork.neuron.NeuronTest" time="0.002"/>
-  <testcase name="rejectsNullArguments" classname="com.example.neuralnetwork.neuron.NeuronTest" time="0.0"/>
-  <testcase name="usesWeightedSourceOutputsNotRawOutputs" classname="com.example.neuralnetwork.neuron.NeuronTest" time="0.004"/>
-  <testcase name="biasIsConfigurable" classname="com.example.neuralnetwork.neuron.NeuronTest" time="0.002"/>
-  <testcase name="defaultsBiasZeroIdentityAndOutputZero" classname="com.example.neuralnetwork.neuron.NeuronTest" time="0.0"/>
-  <testcase name="setOutputDirectly" classname="com.example.neuralnetwork.neuron.NeuronTest" time="0.002"/>
-  <testcase name="connectionsAreExposedReadOnly" classname="com.example.neuralnetwork.neuron.NeuronTest" time="0.002"/>
-  <testcase name="computesWeightedSumPlusBias" classname="com.example.neuralnetwork.neuron.NeuronTest" time="0.002"/>
-  <testcase name="weightedSumWithoutIncomingEqualsBias" classname="com.example.neuralnetwork.neuron.NeuronTest" time="0.001"/>
+  <testcase name="propagateAppliesActivationAndStoresOutput" classname="com.example.neuralnetwork.neuron.NeuronTest" time="0.0"/>
+  <testcase name="activationIsSwappableStrategy" classname="com.example.neuralnetwork.neuron.NeuronTest" time="0.001"/>
+  <testcase name="rejectsNullArguments" classname="com.example.neuralnetwork.neuron.NeuronTest" time="0.001"/>
+  <testcase name="usesWeightedSourceOutputsNotRawOutputs" classname="com.example.neuralnetwork.neuron.NeuronTest" time="0.0"/>
+  <testcase name="biasIsConfigurable" classname="com.example.neuralnetwork.neuron.NeuronTest" time="0.001"/>
+  <testcase name="defaultsBiasZeroIdentityAndOutputZero" classname="com.example.neuralnetwork.neuron.NeuronTest" time="0.001"/>
+  <testcase name="setOutputDirectly" classname="com.example.neuralnetwork.neuron.NeuronTest" time="0.001"/>
+  <testcase name="connectionsAreExposedReadOnly" classname="com.example.neuralnetwork.neuron.NeuronTest" time="0.0"/>
+  <testcase name="computesWeightedSumPlusBias" classname="com.example.neuralnetwork.neuron.NeuronTest" time="0.001"/>
+  <testcase name="weightedSumWithoutIncomingEqualsBias" classname="com.example.neuralnetwork.neuron.NeuronTest" time="0.0"/>
 </testsuite>

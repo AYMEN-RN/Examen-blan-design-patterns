@@ -1,8 +1,10 @@
 com\example\neuralnetwork\connection\Connection.class
 com\example\neuralnetwork\layer\AbstractLayer.class
 com\example\neuralnetwork\observer\NetworkEvent.class
+com\example\neuralnetwork\aop\LoggingAspect.class
 com\example\neuralnetwork\state\NetworkState.class
 com\example\neuralnetwork\layer\Layer.class
+com\example\neuralnetwork\config\AopConfig.class
 com\example\neuralnetwork\layer\MonitoringDecorator.class
 com\example\neuralnetwork\activation\ReLUActivation.class
 com\example\neuralnetwork\model\NeuralNetwork.class

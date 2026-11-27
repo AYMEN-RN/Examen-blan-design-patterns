@@ -136,6 +136,7 @@ class ActivationStrategyTest {
     @Test
     void networkPropagationUsesPerNeuronStrategy() {
         NeuralNetwork net = NeuralNetwork.fullyConnected(1, 1, 1); // 1-1-1, poids 0.5, identite
+        net.train(new double[][]{{1.0}}, new double[][]{{1.0}});    // Phase 4 : predict exige Trained
 
         // entree [1] -> hidden S=0.5 ; output (identite) S=0.5*0.5=0.25
         assertArrayEquals(new double[]{0.25}, net.predict(new double[]{1.0}), 1e-9);

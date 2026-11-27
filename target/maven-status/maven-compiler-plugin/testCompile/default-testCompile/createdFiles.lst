@@ -1,5 +1,6 @@
 com\example\neuralnetwork\connection\ConnectionTest.class
 com\example\neuralnetwork\activation\IdentityActivationTest.class
 com\example\neuralnetwork\layer\LayerTest.class
+com\example\neuralnetwork\model\NeuralNetworkStateTest$1.class
 com\example\neuralnetwork\model\NeuralNetworkTest.class
 com\example\neuralnetwork\neuron\NeuronTest.class

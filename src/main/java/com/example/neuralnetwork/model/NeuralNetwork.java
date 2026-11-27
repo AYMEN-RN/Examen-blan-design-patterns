@@ -2,11 +2,14 @@ package com.example.neuralnetwork.model;
 
 import com.example.neuralnetwork.connection.Connection;
 import com.example.neuralnetwork.exception.InvalidInputException;
+import com.example.neuralnetwork.exception.InvalidNetworkStateException;
 import com.example.neuralnetwork.layer.HiddenLayer;
 import com.example.neuralnetwork.layer.InputLayer;
 import com.example.neuralnetwork.layer.Layer;
 import com.example.neuralnetwork.layer.OutputLayer;
 import com.example.neuralnetwork.neuron.Neuron;
+import com.example.neuralnetwork.state.NetworkState;
+import com.example.neuralnetwork.state.NetworkStateType;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -20,15 +23,27 @@ import java.util.Objects;
  * neurone d'une couche est relie par une {@link Connection} (poids dans
  * [0,1]) a chaque neurone de la couche suivante.
  *
- * <p><b>Phase 1 :</b> structure + propagation avant uniquement. La
- * restriction d'etat sur {@code predict} (pattern State, Phase 4) et les
- * aspects AOP (Phase 7/8) s'ajouteront sans changer ce noyau. La classe
- * n'est volontairement <b>pas {@code final}</b> pour rester proxifiable
- * (Spring AOP / CGLIB en Phase 7/8).
+ * <p><b>Pattern State (Phase 4) :</b> {@link NetworkState} + 3 etats concrets.
+ * <ul>
+ *   <li>etat initial {@link NetworkStateType#CONSTRUCTION} ;</li>
+ *   <li>{@code train(...)} / {@code fit(...)} : {@code Construction -> Training
+ *       -> Trained}, <b>sans raccourci</b>, hook {@code doTraining} execute en
+ *       etat {@code Training} ;</li>
+ *   <li>{@code predict(...)} autorise <b>uniquement</b> en {@code Trained} ;</li>
+ *   <li>operations interdites -> {@link InvalidNetworkStateException} ;</li>
+ *   <li><b>transitions centralisees ici</b> dans {@link #transitionTo} et
+ *       validees, non dispersees dans les classes d'etat.</li>
+ * </ul>
+ *
+ * <p><b>Phase 1/2 inchangees :</b> structure + propagation avant + Strategy +
+ * Adapter conserves. Classe <b>non {@code final}</b> (proxifiable AOP,
+ * Phase 7/8). NB AOP : les transitions internes s'executent sur {@code this},
+ * non re-advisables.
  */
 public class NeuralNetwork {
 
     private final List<Layer> layers;
+    private NetworkState state;
 
     /**
      * Construit un reseau a partir de couches deja creees, puis cable une
@@ -57,6 +72,7 @@ public class NeuralNetwork {
             Objects.requireNonNull(layer, "aucune couche ne peut etre null");
         }
         this.layers = Collections.unmodifiableList(copy);
+        this.state = NetworkState.forType(NetworkStateType.CONSTRUCTION);
         wireConsecutiveLayers();
     }
 
@@ -64,8 +80,7 @@ public class NeuralNetwork {
      * Fabrique un reseau entierement connecte.
      *
      * @param sizes tailles des couches ; ex. {@code fullyConnected(3, 5, 2)}
-     *              = 3 entrees, 5 caches, 2 sorties ; exige {@code sizes.length >= 2}
-     * @return reseau cable, poids initiaux {@link Connection#DEFAULT_WEIGHT}, biais 0
+     * @return reseau cable, poids initiaux {@link Connection#DEFAULT_WEIGHT}, biais 0, etat Construction
      */
     public static NeuralNetwork fullyConnected(int... sizes) {
         Objects.requireNonNull(sizes, "sizes ne peut pas etre null");
@@ -116,14 +131,150 @@ public class NeuralNetwork {
         return (OutputLayer) layers.get(layers.size() - 1);
     }
 
+    // ---------------- Pattern State ----------------
+
+    /** @return type de l'etat courant */
+    public NetworkStateType stateType() {
+        return state.type();
+    }
+
+    /** @return etat courant */
+    public NetworkState state() {
+        return state;
+    }
+
+    /**
+     * Entraine le reseau (nom de l'examen). Equivalent a {@link #fit}.
+     *
+     * <p>Cycle <b>Construction -> Training -> Trained</b>, sans raccourci.
+     *
+     * @param inputs  echantillons d'entree (non null, non vide, taille = entree, finis)
+     * @param targets sorties attendues (non null, meme nombre, taille = sortie, finis)
+     * @throws InvalidNetworkStateException si l'etat courant interdit l'entrainement
+     * @throws InvalidInputException        si les donnees sont invalides (etat inchange)
+     */
+    public void train(double[][] inputs, double[][] targets) {
+        runTraining("train", inputs, targets);
+    }
+
+    /**
+     * Entraine le reseau (nom de l'examen). Equivalent a {@link #train}.
+     *
+     * <p>Cycle <b>Construction -> Training -> Trained</b>, sans raccourci
+     * (ajustement Phase 4 : pas de contournement de l'etat {@code Training}).
+     *
+     * @param inputs  echantillons d'entree
+     * @param targets sorties attendues
+     * @throws InvalidNetworkStateException si l'etat courant interdit l'entrainement
+     * @throws InvalidInputException        si les donnees sont invalides (etat inchange)
+     */
+    public void fit(double[][] inputs, double[][] targets) {
+        runTraining("fit", inputs, targets);
+    }
+
+    /**
+     * Logique d'entrainement centralisee, partagee par {@code train} et
+     * {@code fit}. Valide AVANT toute transition ; {@code doTraining} est
+     * execute en etat {@code Training} ; transition {@code Training -> Trained}.
+     */
+    private void runTraining(String operation, double[][] inputs, double[][] targets) {
+        if (!state.canTrain()) {
+            throw new InvalidNetworkStateException(
+                    operation + " interdit en etat " + state.type()
+                            + " ; autorise uniquement en CONSTRUCTION.");
+        }
+        validateTrainingData(inputs, targets);
+
+        transitionTo(NetworkStateType.TRAINING);
+        doTraining(inputs, targets);          // execute en etat TRAINING
+        transitionTo(NetworkStateType.TRAINED);
+    }
+
+    /**
+     * Hook d'extension d'entrainement. <b>NO-OP par defaut = simulation /
+     * point d'extension, PAS un veritable algorithme d'apprentissage</b>
+     * (aucune bibliotheque ML, rien n'est appris, aucun poids modifie).
+     *
+     * <p>Execute en etat {@link NetworkStateType#TRAINING}. Surcharger pour
+     * brancher un vrai algorithme (ex. backpropagation) ; tout poids modifie
+     * doit rester dans [0,1]. Si une implementation propage une exception, le
+     * reseau n'est <b>pas</b> marque {@code Trained} (et reste {@code Training}).
+     * Limitation documentee (Phase 4 + README).
+     *
+     * @param inputs  echantillons d'entree valides
+     * @param targets sorties attendues valides
+     */
+    protected void doTraining(double[][] inputs, double[][] targets) {
+        // no-op : simulation / hook d'extension, pas un apprentissage reel.
+    }
+
+    /**
+     * Transition centralisee et validee. NON exposee publiquement pour
+     * empecher toute transition incoherente.
+     *
+     * @param target etat cible
+     * @throws InvalidNetworkStateException si la transition est interdite
+     */
+    private void transitionTo(NetworkStateType target) {
+        if (!state.canTransitionTo(target)) {
+            throw new InvalidNetworkStateException(
+                    "Transition interdite : " + state.type() + " -> " + target);
+        }
+        this.state = NetworkState.forType(target);
+    }
+
+    private void validateTrainingData(double[][] inputs, double[][] targets) {
+        Objects.requireNonNull(inputs, "inputs ne peut pas etre null");
+        Objects.requireNonNull(targets, "targets ne peut pas etre null");
+        if (inputs.length == 0) {
+            throw new InvalidInputException("Au moins un echantillon d'entrainement requis");
+        }
+        if (inputs.length != targets.length) {
+            throw new InvalidInputException(
+                    "Nombre d'entrees (" + inputs.length + ") != nombre de cibles (" + targets.length + ")");
+        }
+        int inSize = inputLayer().size();
+        int outSize = outputLayer().size();
+        for (int i = 0; i < inputs.length; i++) {
+            checkSample(inputs[i], inSize, "entree", i);
+            checkSample(targets[i], outSize, "cible", i);
+        }
+    }
+
+    private static void checkSample(double[] sample, int expectedSize, String kind, int index) {
+        if (sample == null) {
+            throw new InvalidInputException(kind + " null a l'echantillon " + index);
+        }
+        if (sample.length != expectedSize) {
+            throw new InvalidInputException(
+                    kind + " taille " + sample.length + " != " + expectedSize + " (echantillon " + index + ")");
+        }
+        for (int j = 0; j < sample.length; j++) {
+            double v = sample[j];
+            if (Double.isNaN(v) || Double.isInfinite(v)) {
+                throw new InvalidInputException(kind + " non finie (echantillon " + index + ", index " + j + ") : " + v);
+            }
+        }
+    }
+
+    // ---------------- Propagation avant ----------------
+
     /**
      * Propagation avant : applique l'entree, propage couche par couche.
      *
+     * <p><b>Autorisee uniquement en etat {@link NetworkStateType#TRAINED}.</b>
+     *
      * @param input vecteur de taille {@link InputLayer#size()} ; valeurs finies
      * @return sortie du reseau (tableau de taille {@link OutputLayer#size()})
-     * @throws InvalidInputException si null, mauvaise dimension, valeur non finie
+     * @throws InvalidNetworkStateException si le reseau n'est pas {@code Trained}
+     * @throws InvalidInputException        si null, mauvaise dimension, valeur non finie
      */
     public double[] predict(double[] input) {
+        if (!state.canPredict()) {
+            throw new InvalidNetworkStateException(
+                    "predict interdit en etat " + state.type()
+                            + " ; le reseau doit etre TRAINED (appeler train() ou fit() d'abord).");
+        }
         Objects.requireNonNull(input, "input ne peut pas etre null");
         InputLayer inputLayer = inputLayer();
         if (input.length != inputLayer.size()) {

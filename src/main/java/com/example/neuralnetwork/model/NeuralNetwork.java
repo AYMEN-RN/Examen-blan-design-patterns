@@ -8,6 +8,8 @@ import com.example.neuralnetwork.layer.InputLayer;
 import com.example.neuralnetwork.layer.Layer;
 import com.example.neuralnetwork.layer.OutputLayer;
 import com.example.neuralnetwork.neuron.Neuron;
+import com.example.neuralnetwork.observer.NetworkEvent;
+import com.example.neuralnetwork.observer.NetworkObserver;
 import com.example.neuralnetwork.state.NetworkState;
 import com.example.neuralnetwork.state.NetworkStateType;
 
@@ -15,6 +17,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * Reseau de neurones : suite ordonnee de {@link Layer}s.
@@ -35,6 +38,13 @@ import java.util.Objects;
  *       validees, non dispersees dans les classes d'etat.</li>
  * </ul>
  *
+ * <p><b>Pattern Observer (Phase 5) :</b> le reseau est le <i>sujet</i>. Les
+ * {@link NetworkObserver} s'inscrivent/se desinscrivent, et sont notifies
+ * <b>uniquement lors d'un changement d'etat reel</b>
+ * ({@code CONSTRUCTION -> TRAINING} puis {@code TRAINING -> TRAINED}), avec un
+ * {@link NetworkEvent} immuable. Les exceptions d'un observateur sont isolees :
+ * elles ne bloquent ni la transition ni les autres observateurs.
+ *
  * <p><b>Phase 1/2 inchangees :</b> structure + propagation avant + Strategy +
  * Adapter conserves. Classe <b>non {@code final}</b> (proxifiable AOP,
  * Phase 7/8). NB AOP : les transitions internes s'executent sur {@code this},
@@ -43,7 +53,9 @@ import java.util.Objects;
 public class NeuralNetwork {
 
     private final List<Layer> layers;
+    private final CopyOnWriteArrayList<NetworkObserver> observers = new CopyOnWriteArrayList<>();
     private NetworkState state;
+    private long eventSequence;
 
     /**
      * Construit un reseau a partir de couches deja creees, puis cable une
@@ -143,6 +155,66 @@ public class NeuralNetwork {
         return state;
     }
 
+    // ---------------- Pattern Observer ----------------
+
+    /**
+     * Inscrit un observateur. Inscription <b>idempotente</b> : un observateur
+     * deja inscrit n'est pas ajoute une seconde fois (donc notifie une seule
+     * fois par transition).
+     *
+     * @param observer observateur a inscrire
+     * @throws NullPointerException si {@code observer} est null
+     */
+    public void subscribe(NetworkObserver observer) {
+        Objects.requireNonNull(observer, "observer ne peut pas etre null");
+        observers.addIfAbsent(observer);
+    }
+
+    /**
+     * Desinscrit un observateur ; il ne recevra plus aucune notification.
+     *
+     * @param observer observateur a retirer
+     * @return true s'il etait inscrit et a ete retire, false sinon
+     * @throws NullPointerException si {@code observer} est null
+     */
+    public boolean unsubscribe(NetworkObserver observer) {
+        Objects.requireNonNull(observer, "observer ne peut pas etre null");
+        return observers.remove(observer);
+    }
+
+    /** @return observateurs inscrits, dans l'ordre d'inscription (copie non modifiable) */
+    public List<NetworkObserver> observers() {
+        return List.copyOf(observers);
+    }
+
+    /**
+     * Notifie tous les observateurs d'un changement d'etat <b>deja applique</b>.
+     *
+     * <p>La liste interne est un {@link CopyOnWriteArrayList} : l'iteration est
+     * stable meme si un observateur s'inscrit/se desinscrit pendant la
+     * notification (aucune {@code ConcurrentModificationException}).
+     *
+     * <p><b>Isolation des erreurs :</b> une {@link RuntimeException} levee par
+     * un observateur est interceptee ; la transition est deja effectuee et les
+     * observateurs suivants sont notifies normalement.
+     */
+    private void notifyStateChanged(NetworkStateType previous, NetworkStateType current) {
+        if (observers.isEmpty()) {
+            return;
+        }
+        NetworkEvent event = new NetworkEvent(previous, current, ++eventSequence);
+        for (NetworkObserver observer : observers) {
+            try {
+                observer.onStateChanged(event);
+            } catch (RuntimeException ignored) {
+                // Un observateur defaillant ne doit pas compromettre la
+                // transition ni la notification des autres observateurs.
+            }
+        }
+    }
+
+    // ---------------- Pattern State (transitions) ----------------
+
     /**
      * Entraine le reseau (nom de l'examen). Equivalent a {@link #fit}.
      *
@@ -212,15 +284,25 @@ public class NeuralNetwork {
      * Transition centralisee et validee. NON exposee publiquement pour
      * empecher toute transition incoherente.
      *
+     * <p>Si la cible est l'etat courant, aucun changement n'a lieu : la methode
+     * ne fait rien et <b>aucune notification</b> n'est emise. Sinon la
+     * transition est validee, appliquee, puis les observateurs sont notifies.
+     *
      * @param target etat cible
      * @throws InvalidNetworkStateException si la transition est interdite
      */
     private void transitionTo(NetworkStateType target) {
+        Objects.requireNonNull(target, "target ne peut pas etre null");
+        NetworkStateType previous = state.type();
+        if (previous == target) {
+            return; // pas de changement d'etat -> pas de notification
+        }
         if (!state.canTransitionTo(target)) {
             throw new InvalidNetworkStateException(
-                    "Transition interdite : " + state.type() + " -> " + target);
+                    "Transition interdite : " + previous + " -> " + target);
         }
         this.state = NetworkState.forType(target);
+        notifyStateChanged(previous, target);
     }
 
     private void validateTrainingData(double[][] inputs, double[][] targets) {

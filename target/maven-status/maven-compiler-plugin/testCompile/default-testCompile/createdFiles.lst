@@ -2,9 +2,11 @@ com\example\neuralnetwork\connection\ConnectionTest.class
 com\example\neuralnetwork\aop\LoggingAspectTest$TestLogHandler.class
 com\example\neuralnetwork\model\NeuralNetworkStateTest.class
 com\example\neuralnetwork\layer\LayerDecoratorTest$1.class
+com\example\neuralnetwork\security\SecurityContextTest.class
 com\example\neuralnetwork\layer\LayerDecoratorTest$4.class
 com\example\neuralnetwork\activation\SigmoidActivationTest.class
 com\example\neuralnetwork\activation\IdentityActivationTest.class
+com\example\neuralnetwork\aop\SecurityAspectTest.class
 com\example\neuralnetwork\model\NeuralNetworkStateTest$ProbeNetwork.class
 com\example\neuralnetwork\model\NeuralNetworkTest.class
 com\example\neuralnetwork\model\NetworkObserverTest$RecordingObserver.class
@@ -14,11 +16,13 @@ com\example\neuralnetwork\layer\LayerDecoratorTest$2.class
 com\example\neuralnetwork\layer\LayerTest.class
 com\example\neuralnetwork\layer\LayerDecoratorTest.class
 com\example\neuralnetwork\model\NeuralNetworkStateTest$1.class
+com\example\neuralnetwork\aop\SecurityAspectTest$TestLogHandler.class
 com\example\neuralnetwork\model\DecoratorIntegrationTest.class
 com\example\neuralnetwork\observer\DashboardTest.class
 com\example\neuralnetwork\activation\ActivationStrategyTest.class
 com\example\neuralnetwork\model\NetworkObserverTest.class
 com\example\neuralnetwork\activation\LegacyActivationAdapterTest.class
+com\example\neuralnetwork\security\SecurityContextHolderTest.class
 com\example\neuralnetwork\layer\NormalizationDecoratorTest.class
 com\example\neuralnetwork\layer\LayerDecoratorTest$3.class
 com\example\neuralnetwork\layer\MonitoringDecoratorTest.class

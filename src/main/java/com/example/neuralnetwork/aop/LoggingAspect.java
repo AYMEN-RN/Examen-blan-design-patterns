@@ -4,6 +4,7 @@ import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
+import org.springframework.core.annotation.Order;
 
 import java.util.Arrays;
 import java.util.StringJoiner;
@@ -36,6 +37,10 @@ import java.util.logging.Logger;
  * l'exception eventuelle est relancee <b>inchangee</b>. Une defaillance du
  * logging elle-meme est avalee pour ne jamais masquer le resultat metier.
  *
+ * <p><b>Ordre :</b> {@code @Order(1)}, donc a l'exterieur du
+ * {@link SecurityAspect} ({@code @Order(2)}) : les refus de securite sont
+ * journalises en {@code FAILURE} avant d'etre relances.
+ *
  * <p><b>Limites de Spring AOP (proxy-based) :</b>
  * <ul>
  *   <li>seuls les appels <b>passant par le proxy</b> sont interceptes ;</li>
@@ -49,6 +54,7 @@ import java.util.logging.Logger;
  * </ul>
  */
 @Aspect
+@Order(1)
 public class LoggingAspect {
 
     /** Nom du logger JUL, expose pour les tests et la configuration. */

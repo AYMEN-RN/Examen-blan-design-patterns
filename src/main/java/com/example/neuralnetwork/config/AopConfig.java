@@ -1,6 +1,7 @@
 package com.example.neuralnetwork.config;
 
 import com.example.neuralnetwork.aop.LoggingAspect;
+import com.example.neuralnetwork.aop.SecurityAspect;
 import com.example.neuralnetwork.model.NeuralNetwork;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -22,6 +23,11 @@ public class AopConfig {
     @Bean
     public LoggingAspect loggingAspect() {
         return new LoggingAspect();
+    }
+
+    @Bean
+    public SecurityAspect securityAspect() {
+        return new SecurityAspect();
     }
 
     @Bean

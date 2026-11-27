@@ -4,6 +4,8 @@ import com.example.neuralnetwork.config.AopConfig;
 import com.example.neuralnetwork.exception.InvalidNetworkStateException;
 import com.example.neuralnetwork.model.NeuralNetwork;
 import com.example.neuralnetwork.observer.NetworkObserver;
+import com.example.neuralnetwork.security.SecurityContext;
+import com.example.neuralnetwork.security.SecurityContextHolder;
 import com.example.neuralnetwork.state.NetworkStateType;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -15,6 +17,7 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.logging.Handler;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
@@ -52,12 +55,18 @@ class LoggingAspectTest {
         handler.setLevel(Level.ALL);
         logger.addHandler(handler);
 
+        // Phase 8 : train()/fit() sont @Secured ; les tests de logging passent
+        // par le proxy Spring et doivent donc installer un contexte autorise.
+        SecurityContextHolder.clear();
+        SecurityContextHolder.setContext(new SecurityContext("logging-test", Set.of("ADMIN")));
+
         context = new AnnotationConfigApplicationContext(AopConfig.class);
         network = context.getBean(NeuralNetwork.class);
     }
 
     @AfterEach
     void tearDown() {
+        SecurityContextHolder.clear();
         if (context != null) {
             context.close();
         }

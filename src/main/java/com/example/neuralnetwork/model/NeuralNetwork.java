@@ -11,6 +11,7 @@ import com.example.neuralnetwork.layer.OutputLayer;
 import com.example.neuralnetwork.neuron.Neuron;
 import com.example.neuralnetwork.observer.NetworkEvent;
 import com.example.neuralnetwork.observer.NetworkObserver;
+import com.example.neuralnetwork.security.Secured;
 import com.example.neuralnetwork.state.NetworkState;
 import com.example.neuralnetwork.state.NetworkStateType;
 
@@ -53,6 +54,12 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * accesseurs typés ({@link #inputLayer()}, {@link #outputLayer()}) remontent la
  * chaine de decorateurs jusqu'au composant reel ; le cablage et la propagation
  * utilisent les neurones delegues, donc les connexions restent intactes.
+ *
+ * <p><b>Securite (Phase 8) :</b> {@link #train} et {@link #fit} sont annotes
+ * {@link Secured} ({@code ADMIN} ou {@code DATA_SCIENTIST}). La verification
+ * n'a lieu qu'a travers un proxy Spring ({@code SecurityAspect}) ; un appel
+ * direct sur l'objet n'est pas securise. {@link #predict} reste volontairement
+ * non annote (inference ouverte).
  *
  * <p><b>Phase 1/2 inchangees :</b> structure + propagation avant + Strategy +
  * Adapter conserves. Classe <b>non {@code final}</b> (proxifiable AOP,
@@ -248,6 +255,7 @@ public class NeuralNetwork {
      * @throws InvalidNetworkStateException si l'etat courant interdit l'entrainement
      * @throws InvalidInputException        si les donnees sont invalides (etat inchange)
      */
+    @Secured(roles = {"ADMIN", "DATA_SCIENTIST"})
     public void train(double[][] inputs, double[][] targets) {
         runTraining("train", inputs, targets);
     }
@@ -263,6 +271,7 @@ public class NeuralNetwork {
      * @throws InvalidNetworkStateException si l'etat courant interdit l'entrainement
      * @throws InvalidInputException        si les donnees sont invalides (etat inchange)
      */
+    @Secured(roles = {"ADMIN", "DATA_SCIENTIST"})
     public void fit(double[][] inputs, double[][] targets) {
         runTraining("fit", inputs, targets);
     }

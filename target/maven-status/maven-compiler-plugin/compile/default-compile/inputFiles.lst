@@ -6,8 +6,11 @@ C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\activation\ReLUActivation.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\activation\SigmoidActivation.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\aop\LoggingAspect.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\aop\SecurityAspect.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\config\AopConfig.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\connection\Connection.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\exception\AccessDeniedException.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\exception\AuthenticationRequiredException.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\exception\InvalidInputException.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\exception\InvalidNetworkStateException.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\exception\InvalidWeightException.java
@@ -25,6 +28,9 @@ C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\observer\Dashboard.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\observer\NetworkEvent.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\observer\NetworkObserver.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\security\Secured.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\security\SecurityContext.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\security\SecurityContextHolder.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\state\ConstructionState.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\state\NetworkState.java
 C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\state\NetworkStateType.java

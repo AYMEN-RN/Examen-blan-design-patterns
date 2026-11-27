@@ -9,6 +9,7 @@ com\example\neuralnetwork\activation\IdentityActivationTest.class
 com\example\neuralnetwork\aop\SecurityAspectTest.class
 com\example\neuralnetwork\model\NeuralNetworkStateTest$ProbeNetwork.class
 com\example\neuralnetwork\model\NeuralNetworkTest.class
+com\example\neuralnetwork\integration\SpringIntegrationTest.class
 com\example\neuralnetwork\model\NetworkObserverTest$RecordingObserver.class
 com\example\neuralnetwork\neuron\NeuronTest.class
 com\example\neuralnetwork\aop\LoggingAspectTest.class
@@ -23,7 +24,9 @@ com\example\neuralnetwork\activation\ActivationStrategyTest.class
 com\example\neuralnetwork\model\NetworkObserverTest.class
 com\example\neuralnetwork\activation\LegacyActivationAdapterTest.class
 com\example\neuralnetwork\security\SecurityContextHolderTest.class
+com\example\neuralnetwork\integration\SpringIntegrationTest$TestLogHandler.class
 com\example\neuralnetwork\layer\NormalizationDecoratorTest.class
+com\example\neuralnetwork\integration\PatternsIntegrationTest.class
 com\example\neuralnetwork\layer\LayerDecoratorTest$3.class
 com\example\neuralnetwork\layer\MonitoringDecoratorTest.class
 com\example\neuralnetwork\activation\ReLUActivationTest.class

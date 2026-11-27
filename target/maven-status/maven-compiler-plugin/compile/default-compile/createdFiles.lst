@@ -1,7 +1,9 @@
+com\example\neuralnetwork\config\DemoConfig.class
 com\example\neuralnetwork\connection\Connection.class
 com\example\neuralnetwork\layer\AbstractLayer.class
 com\example\neuralnetwork\observer\NetworkEvent.class
 com\example\neuralnetwork\aop\LoggingAspect.class
+com\example\neuralnetwork\Main.class
 com\example\neuralnetwork\security\Secured.class
 com\example\neuralnetwork\state\NetworkState.class
 com\example\neuralnetwork\exception\AuthenticationRequiredException.class
@@ -19,8 +21,10 @@ com\example\neuralnetwork\layer\OutputLayer.class
 com\example\neuralnetwork\activation\LegacyActivationAdapter.class
 com\example\neuralnetwork\exception\AccessDeniedException.class
 com\example\neuralnetwork\state\TrainedState.class
+com\example\neuralnetwork\Main$FlushingStreamHandler.class
 com\example\neuralnetwork\exception\InvalidWeightException.class
 com\example\neuralnetwork\layer\InputLayer.class
+com\example\neuralnetwork\Main$1.class
 com\example\neuralnetwork\activation\ActivationFunction.class
 com\example\neuralnetwork\layer\LayerDecorator.class
 com\example\neuralnetwork\layer\NormalizationDecorator.class
@@ -32,6 +36,7 @@ com\example\neuralnetwork\observer\NetworkObserver.class
 com\example\neuralnetwork\activation\SigmoidActivation.class
 com\example\neuralnetwork\activation\LegacyStepActivation.class
 com\example\neuralnetwork\aop\SecurityAspect.class
+com\example\neuralnetwork\config\AspectsConfig.class
 com\example\neuralnetwork\security\SecurityContextHolder.class
 com\example\neuralnetwork\activation\IdentityActivation.class
 com\example\neuralnetwork\exception\InvalidNetworkStateException.class

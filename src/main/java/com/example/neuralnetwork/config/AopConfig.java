@@ -1,34 +1,21 @@
 package com.example.neuralnetwork.config;
 
-import com.example.neuralnetwork.aop.LoggingAspect;
-import com.example.neuralnetwork.aop.SecurityAspect;
 import com.example.neuralnetwork.model.NeuralNetwork;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.EnableAspectJAutoProxy;
+import org.springframework.context.annotation.Import;
 
 /**
- * Configuration Spring minimale, <b>sans Spring Boot</b>.
+ * Configuration Spring utilisee par les tests AOP : infrastructure partagee
+ * ({@link AspectsConfig}) + un petit reseau 2-2-1.
  *
- * <p>{@link EnableAspectJAutoProxy} enregistre le createur de proxies
- * automatiques qui applique les aspects annotes {@code @Aspect} aux beans.
- * {@link NeuralNetwork} n'implementant aucune interface, Spring cree un proxy
- * <b>CGLIB</b> (sous-classe). La classe et ses methodes metier sont donc
- * volontairement non {@code final}.
+ * <p>Le bean {@link NeuralNetwork} n'implementant aucune interface, Spring cree
+ * un proxy <b>CGLIB</b> (sous-classe). La classe et ses methodes metier sont
+ * donc volontairement non {@code final}.
  */
 @Configuration
-@EnableAspectJAutoProxy
+@Import(AspectsConfig.class)
 public class AopConfig {
-
-    @Bean
-    public LoggingAspect loggingAspect() {
-        return new LoggingAspect();
-    }
-
-    @Bean
-    public SecurityAspect securityAspect() {
-        return new SecurityAspect();
-    }
 
     @Bean
     public NeuralNetwork neuralNetwork() {

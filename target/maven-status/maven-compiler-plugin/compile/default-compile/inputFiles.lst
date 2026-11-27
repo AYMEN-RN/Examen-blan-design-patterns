@@ -1,0 +1,13 @@
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\activation\ActivationFunction.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\activation\IdentityActivation.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\connection\Connection.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\exception\InvalidInputException.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\exception\InvalidWeightException.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\exception\NeuralNetworkException.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\layer\AbstractLayer.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\layer\HiddenLayer.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\layer\InputLayer.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\layer\Layer.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\layer\OutputLayer.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\model\NeuralNetwork.java
+C:\Users\Aymen\Desktop\GLSID\S5\desighn patters\neural-network\src\main\java\com\example\neuralnetwork\neuron\Neuron.java
